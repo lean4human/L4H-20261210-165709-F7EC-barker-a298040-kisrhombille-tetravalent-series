@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both face orientations occur on opposite sides of the diagonal joining (i+1,j) and (i,j+1).",
+      "clause": "lattice-simplices",
+      "conclusion": "The six support formulas yield exactly the lattice simplices that become vertices of the subdivision graph.",
+      "definitions": "Tags zero through five encode a vertex, three edge orientations and both elementary triangular faces of each unit rhombus.",
+      "dependencies": "Fin 6 × ℤ × ℤ and finite vertex supports give the same coordinate model as the fixed upstream graph.",
+      "hypotheses": "The two unit basis vectors meet at sixty degrees and the coordinates range over all of ℤ².",
+      "nonvacuity": "The lattice origin, its horizontal unit edge and the upward unit triangle witness all three simplex dimensions.",
+      "quantifiers": "Each pair of integer coordinates occurs for each of the six simplex types, covering the entire lattice.",
+      "scope_and_credit": "This coordinate model specifies the dual tiling named in Sloane’s OEIS entry and is also used by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical simplices and simplices with incomparable supports are excluded by the test.",
+      "clause": "face-incidence",
+      "conclusion": "Every strict face incidence, including vertex in triangle, gives an edge of the barycentric subdivision.",
+      "definitions": "For these lattice simplices, being a face is equivalent to having a subset of the other simplex’s vertices.",
+      "dependencies": "SimpleGraph uses Finset subset for each adjacency direction. The two graph proofs supply symmetry and looplessness.",
+      "hypotheses": "Distinctness excludes loops. The two subset directions implement undirected incidence.",
+      "nonvacuity": "The origin is an endpoint of the horizontal edge, so the graph has a concrete adjacency.",
+      "quantifiers": "Adjacency is tested for every pair of simplices, across all tags and integer anchors.",
+      "scope_and_credit": "The graph realizes the kisrhombille tiling of A298040 and is shared with the hexavalent-root formalization of A298038.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen edge contributes at distance zero. Its four incident simplices contribute at distance one.",
+      "clause": "tetravalent-root",
+      "conclusion": "The term (1,0,0) selects a node of degree four, as required by the heading of A298040.",
+      "definitions": "Tag one at the origin represents precisely the edge joining the lattice points (0,0) and (1,0).",
+      "dependencies": "The root uses support case one. The graph automorphisms induced by lattice symmetries preserve distance.",
+      "hypotheses": "The proper faces and strict cofaces of the chosen edge consist of two endpoints and two incident elementary faces.",
+      "nonvacuity": "The root exists in the coordinate model and the fixed upstream shell lemmas give counts one and four at radii zero and one.",
+      "quantifiers": "The root is fixed at one representative. Translations and rotations of the lattice carry any unit edge to that representative.",
+      "scope_and_credit": "The root type is from the OEIS heading. The coordinate representative comes from the frozen manuscript and formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero shell is the singleton root and the first shell contains four neighbors, as verified by shell_zero and shell_one.",
+      "clause": "distance-shells",
+      "conclusion": "The function returns the count at exactly the specified radius, and each natural count is cast to ℤ when constructing the series.",
+      "definitions": "The count uses Set.ncard of the simplices whose SimpleGraph.dist from the root equals n.",
+      "dependencies": "The frozen cardinality uses graph.dist and Set.ncard. The fixed upstream file supplies root reachability and shell finiteness.",
+      "hypotheses": "Every simplex is reachable from the root and each shell is finite, as stated by the fixed geodesic and shell_finite lemmas.",
+      "nonvacuity": "There are walks to every simplex, and finite vertex degrees give finite balls and shells at every natural radius.",
+      "quantifiers": "All natural radii are included, beginning with zero as required by the OEIS offset.",
+      "scope_and_credit": "This count defines the full tetravalent-root coordination sequence with the zero offset and boundary terms given by A298040.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator coefficients in degrees zero through five are 1, 4, 18, 16, 1, −4. All later numerator coefficients vanish.",
+      "clause": "generating-function",
+      "conclusion": "Multiplication by the denominator gives the exact frozen polynomial equality. Multiplication by its inverse recovers Barker’s quotient.",
+      "definitions": "PowerSeries.X is the indeterminate. PowerSeries.mk constructs the series from the integer casts of the shell counts.",
+      "dependencies": "The identity uses the formal power series ring over ℤ and inversion of a unit. The pinned upstream theorem gives the same two sides.",
+      "hypotheses": "The source denominator equals (1−x²)². Its constant coefficient is one, making it a unit in the integer formal power series ring.",
+      "nonvacuity": "The constant term counts the root. The denominator being a unit lets the polynomial equality determine the entire series uniquely.",
+      "quantifiers": "Equality in PowerSeries ℤ asserts equality in each natural degree, including the constant coefficient.",
+      "scope_and_credit": "Colin Barker proposed the generating function on 1 April 2020. Sloane authored the OEIS entry and Trureturing proved the full identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "131ad9afff0e846cb3272c384f05aaa6e98ae3926a3091ad11ffc94d0d70d675",
+  "repository": "lean4human/L4H-20261210-165709-F7EC-barker-a298040-kisrhombille-tetravalent-series",
+  "reviewer_operation": "site-review-3er3CSkeOKV_mfMdRkBZkbC2vQX8V-hNAKdL94M4IwU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the entire generating-function claim in Barker’s dated block in OEIS A298040, with the tetravalent root and zero start given by the heading and OFFSET. The five clauses cover the lattice, incidence graph, root, exact distance shells and formal power series equality. The same block gives equivalent expressions using the printed initial values. The unsigned parity conjecture outside Barker’s block is a separate claim with a counterexample at radius one.",
+  "source_digest": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f",
+  "target_id": "proposition"
+}

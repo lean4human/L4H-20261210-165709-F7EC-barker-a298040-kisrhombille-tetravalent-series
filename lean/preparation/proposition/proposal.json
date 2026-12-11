@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take the equilateral triangular lattice with coordinates $(i,j)\\in\\mathbb{Z}^2$ in a basis of unit lattice vectors at an angle of $60^\\circ$. The graph $G$ has one vertex for each lattice vertex, lattice edge and elementary triangular face.",
+      "id": "lattice-simplices",
+      "lean_fragment": "abbrev BarkerA298040.Simplex := Fin 6 × ℤ × ℤ\n\ndef BarkerA298040.support (s : BarkerA298040.Simplex) : Finset (ℤ × ℤ) :=\n  let i := s.2.1\n  let j := s.2.2\n  match s.1 with\n  | 0 => {(i, j)}\n  | 1 => {(i, j), (i + 1, j)}\n  | 2 => {(i, j), (i, j + 1)}\n  | 3 => {(i + 1, j), (i, j + 1)}\n  | 4 => {(i, j), (i + 1, j), (i, j + 1)}\n  | 5 => {(i + 1, j), (i, j + 1), (i + 1, j + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices of $G$ are adjacent exactly when the lattice simplex of one is a face of the simplex of the other. This is the graph of the barycentric subdivision, the kisrhombille tiling dual to the $4.6.12$ tiling.",
+      "id": "face-incidence",
+      "lean_fragment": "def BarkerA298040.graph : SimpleGraph BarkerA298040.Simplex where\n  Adj s t := s ≠ t ∧ (BarkerA298040.support s ⊆ BarkerA298040.support t ∨\n    BarkerA298040.support t ⊆ BarkerA298040.support s)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge with endpoints $(0,0)$ and $(1,0)$ gives the chosen tetravalent vertex of $G$. Every lattice edge has two endpoints and two incident faces, and lattice symmetries take any edge to any other.",
+      "id": "tetravalent-root",
+      "lean_fragment": "def BarkerA298040.root : BarkerA298040.Simplex := (1, 0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$ including $0$, let $a(n)$ be the number of vertices of the graph $G$ defined below at shortest-path distance exactly $n$ from its chosen tetravalent vertex.",
+      "id": "distance-shells",
+      "lean_fragment": "noncomputable def BarkerA298040.a (n : ℕ) : ℕ :=\n  Set.ncard {s : BarkerA298040.Simplex | BarkerA298040.graph.dist BarkerA298040.root s = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following identity in $\\mathbb{Z}[[x]]$.\n\n$$\n\\sum_{n=0}^{\\infty}a(n)x^n\n=\\frac{1+4x+18x^2+16x^3+x^4-4x^5}{(1-x)^2(1+x)^2}\n$$\n\nThe denominator equals $(1-x^2)^2$ and has coefficient $1$ in degree zero. The identity is equivalent to the equality obtained by multiplying both sides by $(1-x^2)^2$.",
+      "id": "generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - (PowerSeries.X : PowerSeries ℤ)^2)^2 *\n      (PowerSeries.mk fun n => (BarkerA298040.a n : ℤ)) =\n    1 + 4*PowerSeries.X + 18*PowerSeries.X^2 + 16*PowerSeries.X^3 +\n      PowerSeries.X^4 - 4*PowerSeries.X^5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b7d48e5e3c7895655d48ceab015963f76397765",
+  "reading": {
+    "en": {
+      "contribution": "The formalization encodes the triangular-lattice incidences, roots the graph at an edge and expresses the full generating function as an equivalent integer formal power series equality.",
+      "credit": "N. J. A. Sloane authored OEIS A298040 in 2018. Colin Barker proposed the generating function on 1 April 2020. The Trureturing team later proved the full identity.",
+      "motivation": "The coordination sequence counts the successive distance shells around a tetravalent node of the kisrhombille tiling. The generating function specifies all of those counts.",
+      "statement": "For each $n\\in\\mathbb{N}$ including $0$, let $a(n)$ be the number of vertices of the graph $G$ defined below at shortest-path distance exactly $n$ from its chosen tetravalent vertex. Prove the following identity in $\\mathbb{Z}[[x]]$.\n\n$$\n\\sum_{n=0}^{\\infty}a(n)x^n\n=\\frac{1+4x+18x^2+16x^3+x^4-4x^5}{(1-x)^2(1+x)^2}\n$$\n\nThe denominator equals $(1-x^2)^2$ and has coefficient $1$ in degree zero. The identity is equivalent to the equality obtained by multiplying both sides by $(1-x^2)^2$.",
+      "title": "Barker’s generating-function conjecture for tetravalent nodes of the kisrhombille tiling"
+    },
+    "zh": {
+      "contribution": "形式化用整数坐标编码格点、格边和三角形面及其关联，以一条格边为根，并将 Barker 的生成函数等价写成整数系数形式幂级数恒等式。",
+      "credit": "N. J. A. Sloane 于 2018 年创建 OEIS 条目 A298040。Colin Barker 于 2020 年 4 月 1 日提出生成函数猜想。Trureturing 团队随后形式化证明了完整恒等式。",
+      "motivation": "配位序列逐项记录 kisrhombille 铺砌中距四价节点给定图距离的顶点数。生成函数同时确定所有半径处的计数。",
+      "statement": "对每个自然数 $n$（包括 $0$），令 $a(n)$ 为下述图 $G$ 中到所选四价节点的最短路径距离恰为 $n$ 的顶点数。证明以下等式在整数系数形式幂级数环 $\\mathbb{Z}[[x]]$ 中成立。\n\n$$\n\\sum_{n=0}^{\\infty}a(n)x^n\n=\\frac{1+4x+18x^2+16x^3+x^4-4x^5}{(1-x)^2(1+x)^2}\n$$\n\n分母等于 $(1-x^2)^2$，常数项为 $1$。该等式等价于两边同乘 $(1-x^2)^2$ 后所得的等式。",
+      "title": "Barker 关于 kisrhombille 铺砌四价节点配位序列的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165709-F7EC-barker-a298040-kisrhombille-tetravalent-series",
+  "review_scope": {
+    "boundary_cases": "The zero shell has one vertex and the first shell has four. The frozen numerator fixes all coefficients in degrees zero through five and vanishes in higher degrees.",
+    "correspondence": {
+      "conclusion": "The formal series of exact distance-shell counts equals the full quotient printed in Barker’s generating-function conjecture.",
+      "correspondence": "Clearing the invertible denominator (1−x)²(1+x)² gives the frozen identity in PowerSeries ℤ. The inverse recovers the source quotient.",
+      "definitions": "Six tags encode all lattice simplices. Strict face incidences give the graph, and the horizontal edge at the origin gives the root.",
+      "hypotheses": "The lattice spans all of ℤ² in a unit basis at sixty degrees. The fixed edge root has a finite shell for every natural radius.",
+      "reviewer": "site-review-3er3CSkeOKV_mfMdRkBZkbC2vQX8V-hNAKdL94M4IwU",
+      "scope": "The full tetravalent-root generating function starts at radius zero. Barker’s closed form and recurrence describe the same sequence with the printed initial values.",
+      "source_statement": "A298040, FORMULA, the G.f. line in Colin Barker’s dated block. The heading and OFFSET specify the tetravalent root and zero start."
+    },
+    "dependencies": "The Lean target imports Mathlib. The pinned Trureturing theorem uses the same simplex-incidence graph and gives the matching equality.",
+    "domains": "The vertices have a simplex tag in Fin 6 and an anchor in ℤ × ℤ. The radii are natural numbers and the coefficients are cast to integers.",
+    "nonvacuity": "The specified edge exists and has four neighbors. All vertices are reachable from it and every shell has a finite cardinality.",
+    "preparer": "site-publication-1b7d48e5e3c7895655d48ceab015963f76397765",
+    "reviewer": "site-review-3er3CSkeOKV_mfMdRkBZkbC2vQX8V-hNAKdL94M4IwU",
+    "source_sha256": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f",
+    "target_digest": "bddb79ed679b108b2bed27d81b80c040df7bee07f9badb96da012d6a8da5c238"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A298040, rev. 36, FORMULA, the “G.f.” line in the Colin Barker conjecture block dated 1 April 2020. The sequence heading specifies a tetravalent node and OFFSET starts at 0.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane created OEIS A298040 on 22 January 2018. Colin Barker proposed the generating function on 1 April 2020. The Trureturing team proved the power series identity for every coefficient in KisrhombilleEdgeCoordination.result.",
+    "revision": "1b7d48e5e3c7895655d48ceab015963f76397765",
+    "sha256": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f"
+  },
+  "source_digest": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f",
+  "sources": {
+    "README.md": {
+      "sha256": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev BarkerA298040.Simplex := Fin 6 × ℤ × ℤ\n\ndef BarkerA298040.support (s : BarkerA298040.Simplex) : Finset (ℤ × ℤ) :=\n  let i := s.2.1\n  let j := s.2.2\n  match s.1 with\n  | 0 => {(i, j)}\n  | 1 => {(i, j), (i + 1, j)}\n  | 2 => {(i, j), (i, j + 1)}\n  | 3 => {(i + 1, j), (i, j + 1)}\n  | 4 => {(i, j), (i + 1, j), (i, j + 1)}\n  | 5 => {(i + 1, j), (i, j + 1), (i + 1, j + 1)}\n\ndef BarkerA298040.graph : SimpleGraph BarkerA298040.Simplex where\n  Adj s t := s ≠ t ∧ (BarkerA298040.support s ⊆ BarkerA298040.support t ∨\n    BarkerA298040.support t ⊆ BarkerA298040.support s)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef BarkerA298040.root : BarkerA298040.Simplex := (1, 0, 0)\n\nnoncomputable def BarkerA298040.a (n : ℕ) : ℕ :=\n  Set.ncard {s : BarkerA298040.Simplex | BarkerA298040.graph.dist BarkerA298040.root s = n}\n\ndef wishpool_target_prop : Prop :=\n  (1 - (PowerSeries.X : PowerSeries ℤ)^2)^2 *\n      (PowerSeries.mk fun n => (BarkerA298040.a n : ℤ)) =\n    1 + 4*PowerSeries.X + 18*PowerSeries.X^2 + 16*PowerSeries.X^3 +\n      PowerSeries.X^4 - 4*PowerSeries.X^5\n",
+    "state": "preparing",
+    "target_digest": "bddb79ed679b108b2bed27d81b80c040df7bee07f9badb96da012d6a8da5c238"
+  },
+  "target_id": "proposition"
+}

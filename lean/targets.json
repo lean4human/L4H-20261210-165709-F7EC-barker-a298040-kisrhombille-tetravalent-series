@@ -24,6 +24,30 @@
           "value": "该生成函数确定四价节点周围每一个图距离球面的大小，并刻画球面计数的增长如何依赖于半径的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero shell has one vertex and the first shell has four. The frozen numerator fixes all coefficients in degrees zero through five and vanishes in higher degrees.",
+        "correspondence": {
+          "conclusion": "The formal series of exact distance-shell counts equals the full quotient printed in Barker’s generating-function conjecture.",
+          "correspondence": "Clearing the invertible denominator (1−x)²(1+x)² gives the frozen identity in PowerSeries ℤ. The inverse recovers the source quotient.",
+          "definitions": "Six tags encode all lattice simplices. Strict face incidences give the graph, and the horizontal edge at the origin gives the root.",
+          "hypotheses": "The lattice spans all of ℤ² in a unit basis at sixty degrees. The fixed edge root has a finite shell for every natural radius.",
+          "reviewer": "site-review-3er3CSkeOKV_mfMdRkBZkbC2vQX8V-hNAKdL94M4IwU",
+          "scope": "The full tetravalent-root generating function starts at radius zero. Barker’s closed form and recurrence describe the same sequence with the printed initial values.",
+          "source_statement": "A298040, FORMULA, the G.f. line in Colin Barker’s dated block. The heading and OFFSET specify the tetravalent root and zero start."
+        },
+        "dependencies": "The Lean target imports Mathlib. The pinned Trureturing theorem uses the same simplex-incidence graph and gives the matching equality.",
+        "domains": "The vertices have a simplex tag in Fin 6 and an anchor in ℤ × ℤ. The radii are natural numbers and the coefficients are cast to integers.",
+        "evidence": {
+          "audit_sha256": "d6e1784db4d05fc29157b0bc5ff48dd862f67992b22873047c01c1f1b3fb5b46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "131ad9afff0e846cb3272c384f05aaa6e98ae3926a3091ad11ffc94d0d70d675"
+        },
+        "nonvacuity": "The specified edge exists and has four neighbors. All vertices are reachable from it and every shell has a finite cardinality.",
+        "preparer": "site-publication-1b7d48e5e3c7895655d48ceab015963f76397765",
+        "reviewer": "site-review-3er3CSkeOKV_mfMdRkBZkbC2vQX8V-hNAKdL94M4IwU",
+        "source_sha256": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f",
+        "target_digest": "bddb79ed679b108b2bed27d81b80c040df7bee07f9badb96da012d6a8da5c238"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "1b7d48e5e3c7895655d48ceab015963f76397765",
         "sha256": "1f91900371bdc0dfd87b4a31a193e03e263ef8ca7b66ef0597d257ef89539c6f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bddb79ed679b108b2bed27d81b80c040df7bee07f9badb96da012d6a8da5c238"
     }
   }
